@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Gallery — CodeAlpha</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-wrapper">
+    <header class="gallery-header">
+      <div class="header-text">
+        <span class="badge">CodeAlpha • Task 1</span>
+        <h1>Visual Showcase Gallery</h1>
+        <p>Filter by category, hover to inspect, or click any card to open the interactive lightbox.</p>
+      </div>
+
+      <nav class="filter-bar" aria-label="Image category filters">
+        <button type="button" class="filter-btn is-active" data-filter="all">All</button>
+        <button type="button" class="filter-btn" data-filter="nature">Nature</button>
+        <button type="button" class="filter-btn" data-filter="architecture">Architecture</button>
+        <button type="button" class="filter-btn" data-filter="technology">Technology</button>
+        <button type="button" class="filter-btn" data-filter="space">Space</button>
+      </nav>
+    </header>
+
+    <main>
+      <div class="gallery-status">
+        <span id="visible-count">Showing 8 items</span>
+        <span class="hint-text">Tip: Use ← / → arrow keys inside lightbox</span>
+      </div>
+      <section class="gallery-grid" id="gallery-grid" aria-label="Image gallery"></section>
+    </main>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox-content">
+      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close lightbox">×</button>
+      <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous image">‹</button>
+
+      <figure class="lightbox-figure">
+        <img id="lightbox-img" src="" alt="">
+        <figcaption class="lightbox-caption">
+          <div>
+            <span class="lightbox-category" id="lightbox-category"></span>
+            <h2 id="lightbox-title"></h2>
+            <p id="lightbox-desc"></p>
+          </div>
+          <span class="lightbox-counter" id="lightbox-counter"></span>
+        </figcaption>
+      </figure>
+
+      <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next image">›</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
